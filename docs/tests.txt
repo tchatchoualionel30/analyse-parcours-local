@@ -4,6 +4,6 @@ test_population_et_grain (test_parcours.Parcours.test_population_et_grain) ... o
 test_temoin (test_parcours.Parcours.test_temoin) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 3.050s
+Ran 4 tests in 1.597s
 
 OK

@@ -23,11 +23,11 @@
                       "Entity": "Tunnel"
                     }
                   },
-                  "Property": "Validés"
+                  "Property": "Formulaires validés"
                 }
               },
-              "queryRef": "Tunnel.Validés",
-              "nativeQueryRef": "Validés"
+              "queryRef": "Tunnel.Formulaires validés",
+              "nativeQueryRef": "Formulaires validés"
             }
           ]
         }

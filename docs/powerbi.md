@@ -2,7 +2,7 @@
 
 Le [projet Parcours](../powerbi/Parcours.pbip) comprend les pages Réseau, Appareils et Qualité et test. Conserver les dossiers Parcours.Report et Parcours.SemanticModel à côté du fichier. Ouvrir celui-ci dans Power BI Desktop et actualiser les données. Le modèle embarque une copie compressée des cinq CSV nécessaires. Aucun chemin d'utilisateur n'est requis.
 
-Les contrôles statiques relisent les partitions compressées et les comparent aux CSV. Ils vérifient les clés des six relations, les références des 34 objets visuels et textes, les limites de page et l'absence de recouvrement. Le rendu natif et les totaux DAX restent à confirmer dans Power BI Desktop. Sans filtre, les valeurs SQL de référence sont de 16 392 vues et 835 couples engagés.
+Les contrôles statiques relisent les partitions compressées et les comparent aux CSV. Ils vérifient les clés des six relations, les références des 34 objets visuels et textes, les limites de page et l'absence de recouvrement. Le projet a été ouvert et actualisé dans Power BI Desktop. À la première ouverture, choisir **Accueil → Actualiser** pour charger les données embarquées. Le contrôle retrouve 835 couples engagés, 5,1 % de contacts, 179 formulaires validés et trois clics écartés. Le détail SQL compte 16 392 vues.
 
 ## Variante reliée aux fichiers locaux
 

@@ -61,12 +61,12 @@
         ],
         "measures": [
           {
-            "name": "Impressions",
+            "name": "Total impressions",
             "expression": "SUM(Tunnel[impressions])",
             "formatString": "#,0"
           },
           {
-            "name": "Vues",
+            "name": "Total vues",
             "expression": "SUM(Tunnel[vues])",
             "formatString": "#,0"
           },
@@ -77,7 +77,7 @@
           },
           {
             "name": "Taux de contact",
-            "expression": "IF([Vues]>=50,DIVIDE([Engagés],[Vues]))",
+            "expression": "IF([Total vues]>=50,DIVIDE([Engagés],[Total vues]))",
             "formatString": "0.0%"
           },
           {
@@ -86,13 +86,13 @@
             "formatString": "#,0"
           },
           {
-            "name": "Validés",
+            "name": "Formulaires validés",
             "expression": "IF(NOT(ISFILTERED(Tunnel[device]) || ISFILTERED(Tunnel[acquisition])), SUM(Formulaires[valides]))",
             "formatString": "#,0"
           },
           {
             "name": "Taux de validation",
-            "expression": "DIVIDE([Validés],SUM(Formulaires[recus]))",
+            "expression": "DIVIDE([Formulaires validés],SUM(Formulaires[recus]))",
             "formatString": "0.0%"
           }
         ]

@@ -77,16 +77,16 @@
         ],
         "measures": [
           {
-            "name": "Impressions",
+            "name": "Total impressions",
             "expression": "SUM(Tunnel[impressions])",
             "formatString": "#,0",
-            "lineageTag": "84768c14-e990-513f-844a-252a624d55e4"
+            "lineageTag": "e0b46b26-e8ab-5ce9-a598-5a4d7d2e8625"
           },
           {
-            "name": "Vues",
+            "name": "Total vues",
             "expression": "SUM(Tunnel[vues])",
             "formatString": "#,0",
-            "lineageTag": "31a90ec2-0d78-54f6-94ce-34852d3b095b"
+            "lineageTag": "dc53605d-06ab-5cf3-bef3-dfe50a7bfba3"
           },
           {
             "name": "Engagés",
@@ -96,7 +96,7 @@
           },
           {
             "name": "Taux de contact",
-            "expression": "IF([Vues]>=50,DIVIDE([Engagés],[Vues]))",
+            "expression": "IF([Total vues]>=50,DIVIDE([Engagés],[Total vues]))",
             "formatString": "0.0%",
             "lineageTag": "2a1436bd-1853-5f17-b9a8-a3a986bbb2da"
           },
@@ -107,14 +107,14 @@
             "lineageTag": "193c4091-0d75-5ad4-b310-85c4b2e57377"
           },
           {
-            "name": "Validés",
+            "name": "Formulaires validés",
             "expression": "IF(NOT(ISFILTERED(Tunnel[device]) || ISFILTERED(Tunnel[acquisition])), SUM(Formulaires[valides]))",
             "formatString": "#,0",
-            "lineageTag": "a2716170-aab1-545f-9f42-7e7d97775e65"
+            "lineageTag": "b149c32b-8dc3-5e1a-aa08-aa7f75f64cd0"
           },
           {
             "name": "Taux de validation",
-            "expression": "DIVIDE([Validés],SUM(Formulaires[recus]))",
+            "expression": "DIVIDE([Formulaires validés],SUM(Formulaires[recus]))",
             "formatString": "0.0%",
             "lineageTag": "dfefa512-ca19-5ff8-8761-2b58f1191820"
           }

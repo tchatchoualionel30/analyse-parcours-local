@@ -42,11 +42,11 @@
                       "Entity": "Tunnel"
                     }
                   },
-                  "Property": "Vues"
+                  "Property": "Total vues"
                 }
               },
-              "queryRef": "Tunnel.Vues",
-              "nativeQueryRef": "Vues"
+              "queryRef": "Tunnel.Total vues",
+              "nativeQueryRef": "Total vues"
             },
             {
               "field": {

@@ -48,5 +48,9 @@ class Parcours(unittest.TestCase):
             self.assertEqual(sum(int(x[field]) for x in export),sum(r[field] for r in self.out['mart']))
         self.assertEqual(sum(r['recus'] for r in self.out['mart']),len(read('data/crm_leads.csv')))
         model=json.loads(Path('powerbi/model.bim').read_text('utf-8'))['model']
+        for table in model['tables']:
+            columns={c['name'].casefold() for c in table.get('columns',[])}
+            measures={m['name'].casefold() for m in table.get('measures',[])}
+            self.assertFalse(columns & measures, 'Collision de noms dans '+table['name'])
         self.assertEqual(len(model['relationships']),6)
         verify('Parcours')

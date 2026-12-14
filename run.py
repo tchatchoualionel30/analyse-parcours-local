@@ -103,31 +103,31 @@ def semantic():
         'Formulaires': ('exports/formulaires.csv','listing_id semaine:dateTime recus:int64 valides:int64')
     }, [(fact,key,dim,key) for fact in ('Tunnel','Formulaires','Anomalies') for dim,key in
         [('Fiches','listing_id'),('Semaines','semaine')]], [
-        ('Impressions','SUM(Tunnel[impressions])','#,0'),
-        ('Vues','SUM(Tunnel[vues])','#,0'),
+        ('Total impressions','SUM(Tunnel[impressions])','#,0'),
+        ('Total vues','SUM(Tunnel[vues])','#,0'),
         ('Engagés','SUM(Tunnel[contacts])','#,0'),
-        ('Taux de contact','IF([Vues]>=50,DIVIDE([Engagés],[Vues]))','0.0%'),
+        ('Taux de contact','IF([Total vues]>=50,DIVIDE([Engagés],[Total vues]))','0.0%'),
         ('Clics écartés','COUNTROWS(Anomalies) + 0','#,0'),
-        ('Validés','IF(NOT(ISFILTERED(Tunnel[device]) || ISFILTERED(Tunnel[acquisition])), SUM(Formulaires[valides]))','#,0'),
-        ('Taux de validation','DIVIDE([Validés],SUM(Formulaires[recus]))','0.0%')
+        ('Formulaires validés','IF(NOT(ISFILTERED(Tunnel[device]) || ISFILTERED(Tunnel[acquisition])), SUM(Formulaires[valides]))','#,0'),
+        ('Taux de validation','DIVIDE([Formulaires validés],SUM(Formulaires[recus]))','0.0%')
     ])
     filters=[('Fiches.commune','Commune'),('Fiches.secteur','Activité')]
     generate_pbip('Parcours',[
         ('Réseau','Visibilité et contacts locaux',
          'Trafic simulé de huit semaines. Les taux sont masqués sous 50 vues. Choisir Sèvres et Plomberie pour retrouver le cas témoin.',
-         filters,['Impressions','Vues','Engagés','Taux de contact','Validés'],[
+         filters,['Total impressions','Total vues','Engagés','Taux de contact','Formulaires validés'],[
              (24,222,602,255,'clusteredColumnChart','Taux de contact par commune',['Fiches.commune','Taux de contact']),
-             (644,222,612,255,'clusteredColumnChart','Volumes par activité',['Fiches.secteur','Vues','Engagés']),
-             (24,492,1232,207,'tableEx','Trafic et formulaires reçus',['Fiches.commune','Fiches.secteur','Vues','Engagés','Taux de contact','Validés','Taux de validation'])]),
+             (644,222,612,255,'clusteredColumnChart','Volumes par activité',['Fiches.secteur','Total vues','Engagés']),
+             (24,492,1232,207,'tableEx','Trafic et formulaires reçus',['Fiches.commune','Fiches.secteur','Total vues','Engagés','Taux de contact','Formulaires validés','Taux de validation'])]),
         ('Appareils','Comparer mobile et ordinateur',
          'À Sèvres, en plomberie, les couples fiche-session engagés représentent 15 vues sur 500 sur mobile et 20 sur 400 sur ordinateur.',
-         filters,['Impressions','Vues','Engagés','Taux de contact'],[
+         filters,['Total impressions','Total vues','Engagés','Taux de contact'],[
              (24,222,602,255,'clusteredColumnChart','Contact par appareil',['Tunnel.device','Taux de contact']),
              (644,222,612,255,'clusteredColumnChart','Contact par acquisition',['Tunnel.acquisition','Taux de contact']),
-             (24,492,1232,207,'tableEx','Détail à périmètre identique',['Fiches.commune','Fiches.secteur','Tunnel.device','Vues','Engagés','Taux de contact'])]),
+             (24,492,1232,207,'tableEx','Détail à périmètre identique',['Fiches.commune','Fiches.secteur','Tunnel.device','Total vues','Engagés','Taux de contact'])]),
         ('Qualité et test','Contrôler la mesure avant le test',
          'Le clic doit suivre une vue de la même fiche dans la même session. Le CRM ne distingue ni appareil ni acquisition.',
-         filters,['Clics écartés','Validés','Taux de validation'],[
+         filters,['Clics écartés','Formulaires validés','Taux de validation'],[
              (24,225,1232,195,'tableEx','Clics à examiner avec l’équipe mesure',['Anomalies.session_id','Anomalies.listing_id','Anomalies.device','Anomalies.event_type','Anomalies.motif']),
              (24,439,1232,70,'text','Une impression compte chaque affichage. Les vues et les contacts engagés comptent des couples distincts. Un clic sur le bouton d’appel ne prouve aucune conversation.',['18px']),
              (24,516,1232,82,'text','Proposition pour l’équipe produit. Tester un bouton fixe sur la moitié des sessions mobiles pendant quatre semaines, après vérification de la puissance statistique.',['18px']),
