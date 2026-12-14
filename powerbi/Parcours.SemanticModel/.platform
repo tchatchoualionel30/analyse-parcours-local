@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Parcours"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4239f416-a5ee-5948-87c4-ecd608d51843"
+  }
+}

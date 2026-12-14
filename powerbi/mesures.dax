@@ -1,0 +1,13 @@
+Impressions = SUM(Tunnel[impressions])
+
+Vues = SUM(Tunnel[vues])
+
+Engagés = SUM(Tunnel[contacts])
+
+Taux de contact = IF([Vues]>=50,DIVIDE([Engagés],[Vues]))
+
+Clics écartés = COUNTROWS(Anomalies) + 0
+
+Validés = IF(NOT(ISFILTERED(Tunnel[device]) || ISFILTERED(Tunnel[acquisition])), SUM(Formulaires[valides]))
+
+Taux de validation = DIVIDE([Validés],SUM(Formulaires[recus]))

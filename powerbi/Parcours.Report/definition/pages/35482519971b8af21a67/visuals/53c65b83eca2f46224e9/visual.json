@@ -1,0 +1,192 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "53c65b83eca2f46224e9",
+  "position": {
+    "x": 24,
+    "y": 492,
+    "width": 1232,
+    "height": 207,
+    "z": 1200,
+    "tabOrder": 1200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fiches"
+                    }
+                  },
+                  "Property": "commune"
+                }
+              },
+              "queryRef": "Fiches.commune",
+              "nativeQueryRef": "commune"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fiches"
+                    }
+                  },
+                  "Property": "secteur"
+                }
+              },
+              "queryRef": "Fiches.secteur",
+              "nativeQueryRef": "secteur"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tunnel"
+                    }
+                  },
+                  "Property": "Vues"
+                }
+              },
+              "queryRef": "Tunnel.Vues",
+              "nativeQueryRef": "Vues"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tunnel"
+                    }
+                  },
+                  "Property": "Engagés"
+                }
+              },
+              "queryRef": "Tunnel.Engagés",
+              "nativeQueryRef": "Engagés"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tunnel"
+                    }
+                  },
+                  "Property": "Taux de contact"
+                }
+              },
+              "queryRef": "Tunnel.Taux de contact",
+              "nativeQueryRef": "Taux de contact"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tunnel"
+                    }
+                  },
+                  "Property": "Validés"
+                }
+              },
+              "queryRef": "Tunnel.Validés",
+              "nativeQueryRef": "Validés"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tunnel"
+                    }
+                  },
+                  "Property": "Taux de validation"
+                }
+              },
+              "queryRef": "Tunnel.Taux de validation",
+              "nativeQueryRef": "Taux de validation"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Trafic et formulaires reçus'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#113D48'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "name": "Parcours",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "fr-FR",
+    "tables": [
+      {
+        "name": "Tunnel",
+        "columns": [
+          {
+            "name": "listing_id",
+            "sourceColumn": "listing_id",
+            "dataType": "string"
+          },
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "device",
+            "sourceColumn": "device",
+            "dataType": "string"
+          },
+          {
+            "name": "acquisition",
+            "sourceColumn": "acquisition",
+            "dataType": "string"
+          },
+          {
+            "name": "impressions",
+            "sourceColumn": "impressions",
+            "dataType": "int64"
+          },
+          {
+            "name": "vues",
+            "sourceColumn": "vues",
+            "dataType": "int64"
+          },
+          {
+            "name": "contacts",
+            "sourceColumn": "contacts",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Tunnel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/exports/tunnel.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"listing_id\", type text}, {\"semaine\", type date}, {\"device\", type text}, {\"acquisition\", type text}, {\"impressions\", Int64.Type}, {\"vues\", Int64.Type}, {\"contacts\", Int64.Type}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Impressions",
+            "expression": "SUM(Tunnel[impressions])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Vues",
+            "expression": "SUM(Tunnel[vues])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Engagés",
+            "expression": "SUM(Tunnel[contacts])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Taux de contact",
+            "expression": "IF([Vues]>=50,DIVIDE([Engagés],[Vues]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Clics écartés",
+            "expression": "COUNTROWS(Anomalies) + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Validés",
+            "expression": "IF(NOT(ISFILTERED(Tunnel[device]) || ISFILTERED(Tunnel[acquisition])), SUM(Formulaires[valides]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Taux de validation",
+            "expression": "DIVIDE([Validés],SUM(Formulaires[recus]))",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "Fiches",
+        "columns": [
+          {
+            "name": "listing_id",
+            "sourceColumn": "listing_id",
+            "dataType": "string"
+          },
+          {
+            "name": "code_insee",
+            "sourceColumn": "code_insee",
+            "dataType": "string"
+          },
+          {
+            "name": "commune",
+            "sourceColumn": "commune",
+            "dataType": "string"
+          },
+          {
+            "name": "secteur",
+            "sourceColumn": "secteur",
+            "dataType": "string"
+          },
+          {
+            "name": "formule",
+            "sourceColumn": "formule",
+            "dataType": "string"
+          },
+          {
+            "name": "completude",
+            "sourceColumn": "completude",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fiches",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/data/listings.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"listing_id\", type text}, {\"code_insee\", type text}, {\"commune\", type text}, {\"secteur\", type text}, {\"formule\", type text}, {\"completude\", Int64.Type}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Semaines",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Semaines",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/exports/semaines.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"semaine\", type date}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Anomalies",
+        "columns": [
+          {
+            "name": "listing_id",
+            "sourceColumn": "listing_id",
+            "dataType": "string"
+          },
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "session_id",
+            "sourceColumn": "session_id",
+            "dataType": "string"
+          },
+          {
+            "name": "device",
+            "sourceColumn": "device",
+            "dataType": "string"
+          },
+          {
+            "name": "event_type",
+            "sourceColumn": "event_type",
+            "dataType": "string"
+          },
+          {
+            "name": "motif",
+            "sourceColumn": "motif",
+            "dataType": "string"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Anomalies",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/exports/rejets.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"listing_id\", type text}, {\"semaine\", type date}, {\"session_id\", type text}, {\"device\", type text}, {\"event_type\", type text}, {\"motif\", type text}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Formulaires",
+        "columns": [
+          {
+            "name": "listing_id",
+            "sourceColumn": "listing_id",
+            "dataType": "string"
+          },
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "recus",
+            "sourceColumn": "recus",
+            "dataType": "int64"
+          },
+          {
+            "name": "valides",
+            "sourceColumn": "valides",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Formulaires",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/exports/formulaires.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"listing_id\", type text}, {\"semaine\", type date}, {\"recus\", Int64.Type}, {\"valides\", Int64.Type}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Relation0",
+        "fromTable": "Tunnel",
+        "fromColumn": "listing_id",
+        "toTable": "Fiches",
+        "toColumn": "listing_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation1",
+        "fromTable": "Tunnel",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation2",
+        "fromTable": "Formulaires",
+        "fromColumn": "listing_id",
+        "toTable": "Fiches",
+        "toColumn": "listing_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation3",
+        "fromTable": "Formulaires",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation4",
+        "fromTable": "Anomalies",
+        "fromColumn": "listing_id",
+        "toTable": "Fiches",
+        "toColumn": "listing_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation5",
+        "fromTable": "Anomalies",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "Dossier",
+        "kind": "m",
+        "expression": "\"C:/demo\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

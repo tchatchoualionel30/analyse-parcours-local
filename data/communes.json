@@ -1,0 +1,134 @@
+[
+  {
+    "nom": "Sèvres",
+    "code": "92072",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.2056,
+        48.8223
+      ]
+    }
+  },
+  {
+    "nom": "Antony",
+    "code": "92002",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.2976,
+        48.7507
+      ]
+    }
+  },
+  {
+    "nom": "Bagneux",
+    "code": "92007",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.3093,
+        48.798
+      ]
+    }
+  },
+  {
+    "nom": "Chaville",
+    "code": "92022",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.191,
+        48.8091
+      ]
+    }
+  },
+  {
+    "nom": "Clamart",
+    "code": "92023",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.2518,
+        48.7957
+      ]
+    }
+  },
+  {
+    "nom": "Clichy",
+    "code": "92024",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.3041,
+        48.9041
+      ]
+    }
+  },
+  {
+    "nom": "Colombes",
+    "code": "92025",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.2469,
+        48.9218
+      ]
+    }
+  },
+  {
+    "nom": "Gennevilliers",
+    "code": "92036",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.288,
+        48.9319
+      ]
+    }
+  },
+  {
+    "nom": "Nanterre",
+    "code": "92050",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.2018,
+        48.8974
+      ]
+    }
+  },
+  {
+    "nom": "Montrouge",
+    "code": "92049",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.3163,
+        48.8159
+      ]
+    }
+  },
+  {
+    "nom": "Puteaux",
+    "code": "92062",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.2384,
+        48.8824
+      ]
+    }
+  },
+  {
+    "nom": "Rueil-Malmaison",
+    "code": "92063",
+    "centre": {
+      "type": "Point",
+      "coordinates": [
+        2.1806,
+        48.8717
+      ]
+    }
+  }
+]

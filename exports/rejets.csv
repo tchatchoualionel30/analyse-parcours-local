@@ -1,0 +1,4 @@
+﻿session_id,listing_id,ts,device,acquisition,event_type,semaine,motif
+INC-0,F001,2026-09-07T09:00:00,Mobile,Direct,appel,2026-09-07,Vue absente
+INC-1,F002,2026-09-07T09:00:00,Mobile,Direct,devis,2026-09-07,Clic antérieur à la vue
+INC-2,F003,2026-09-07T09:00:00,Mobile,Direct,site,2026-09-07,Clic antérieur à la vue

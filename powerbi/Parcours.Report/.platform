@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Parcours"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fe14cb11-8610-5e30-b998-757f99ad450b"
+  }
+}
